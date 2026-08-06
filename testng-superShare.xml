@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SuperShare" parallel="none">
+    <listeners>
+        <listener class-name="utils.TestListener"/>
+        <listener class-name="utils.ExtentTestListener"/>
+    </listeners>
+    <test name="SuperShare Tests">
+        <classes>
+            <class name="tests.SuperShareTest"/>
+        </classes>
+    </test>
+</suite>

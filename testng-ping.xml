@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Ping" parallel="none">
+    <listeners>
+        <listener class-name="utils.TestListener"/>
+        <listener class-name="utils.ExtentTestListener"/>
+    </listeners>
+    <test name="Ping Tests">
+        <classes>
+            <class name="tests.PingTest"/>
+        </classes>
+    </test>
+</suite>
