@@ -299,7 +299,7 @@ public class OnboardingTest extends BaseTest {
         welcomePage.tapGetStarted();
 
         emergencyContactPage.enterName("John Doe");
-        emergencyContactPage.enterMobile("9123456789");
+        emergencyContactPage.enterMobile(ConfigReader.get("emergency.contact.phone"));
         Assert.assertTrue(emergencyContactPage.isContinueEnabled(), "Continue should enable for valid emergency contact");
         emergencyContactPage.tapContinue();
 

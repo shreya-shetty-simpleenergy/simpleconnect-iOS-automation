@@ -4,6 +4,7 @@ import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.SignInPage;
+import utils.ConfigReader;
 
 public class SignInTest extends BaseTest {
 
@@ -32,7 +33,7 @@ public class SignInTest extends BaseTest {
     @Test
     public void verifyValidMobileEnablesButton() {
         SignInPage page = new SignInPage(driver);
-        page.enterMobile("9876543210");
+        page.enterMobile(ConfigReader.get("valid.phone"));
         Assert.assertTrue(page.isSendOtpEnabled());
     }
 
@@ -56,7 +57,7 @@ public class SignInTest extends BaseTest {
     @Test
     public void verifyMoreThan10DigitsNotAllowed() {
         SignInPage page = new SignInPage(driver);
-        page.enterMobile("1234567890123");
+        page.enterMobile(ConfigReader.get("invalid.long.phone"));
         Assert.assertTrue(page.isSendOtpEnabled()); // adjust if app restricts
     }
 
@@ -64,7 +65,7 @@ public class SignInTest extends BaseTest {
     @Test
     public void verifyTapSendOtpWithValidNumber() {
         SignInPage page = new SignInPage(driver);
-        page.enterMobile("9876543210");
+        page.enterMobile(ConfigReader.get("valid.phone"));
         page.tapSendOtp();
         System.out.println("Navigated to OTP");
     }
@@ -118,7 +119,7 @@ public class SignInTest extends BaseTest {
     @Test
     public void verifyPasteNumber() {
         SignInPage page = new SignInPage(driver);
-        page.enterMobile("9876543210");
+        page.enterMobile(ConfigReader.get("valid.phone"));
         Assert.assertTrue(page.isSendOtpEnabled());
     }
 
@@ -126,7 +127,7 @@ public class SignInTest extends BaseTest {
     @Test
     public void verifyNumberRetained() {
         SignInPage page = new SignInPage(driver);
-        page.enterMobile("9876543210");
+        page.enterMobile(ConfigReader.get("valid.phone"));
         Assert.assertTrue(true); // placeholder
     }
 
@@ -134,7 +135,7 @@ public class SignInTest extends BaseTest {
     @Test
     public void verifyButtonClickable() {
         SignInPage page = new SignInPage(driver);
-        page.enterMobile("9876543210");
+        page.enterMobile(ConfigReader.get("valid.phone"));
         page.tapSendOtp();
     }
 
@@ -157,7 +158,7 @@ public class SignInTest extends BaseTest {
     @Test
     public void verifyRapidTyping() {
         SignInPage page = new SignInPage(driver);
-        page.enterMobile("9876543210");
+        page.enterMobile(ConfigReader.get("valid.phone"));
         Assert.assertTrue(page.isSendOtpEnabled());
     }
 
