@@ -27,6 +27,13 @@ public final class ConfigReader {
         if (systemValue != null && !systemValue.trim().isEmpty()) {
             return systemValue.trim();
         }
+
+        String environmentKey = key.toUpperCase().replace('.', '_');
+        String environmentValue = System.getenv(environmentKey);
+        if (environmentValue != null && !environmentValue.trim().isEmpty()) {
+            return environmentValue.trim();
+        }
+
         return PROPERTIES.getProperty(key, "").trim();
     }
 
