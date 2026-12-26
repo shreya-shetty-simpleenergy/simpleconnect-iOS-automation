@@ -24,7 +24,7 @@ public class HomePage {
     }
 
     By profilePicture = AppiumBy.accessibilityId("ProfilePlaceholder");
-    By scooterName = AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeStaticText' AND label CONTAINS 'Pulse S'");
+    By scooterName = AppiumBy.xpath("//XCUIElementTypeStaticText[@name=\"Simple\"]");
     By bluetoothIcon = AppiumBy.accessibilityId("BluetoothIcon");
     By bluetoothBottomSheet = AppiumBy.xpath("//XCUIElementTypeWindow/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther");
     By bluetoothBottomSheetClose = AppiumBy.accessibilityId("CloseX");
@@ -67,19 +67,23 @@ public class HomePage {
     public String getVehicleName() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(scooterName)).getText();
     }
-    public String getSOCValue() {
 
-        WebElement soc = new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.visibilityOfElementLocated(socValue));
+   public String getSOCValue() {
 
-        return soc.getAttribute("label");
+    WebElement soc = new WebDriverWait(driver, Duration.ofSeconds(5))
+            .until(ExpectedConditions.visibilityOfElementLocated(socValue));
+
+    return soc.getAttribute("label");
+   }
+
+   public boolean isHomeScreenDisplayed() {
+
+    return new WebDriverWait(driver, Duration.ofSeconds(10))
+            .until(ExpectedConditions.visibilityOfElementLocated(socValue))
+            .isDisplayed();
     }
-    public boolean isHomeScreenDisplayed() {
 
-        return new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(socValue))
-                .isDisplayed();
-    }
+
 
     public boolean isProfilePictureDisplayed() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(profilePicture)).isDisplayed();

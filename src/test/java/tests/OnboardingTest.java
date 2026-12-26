@@ -6,7 +6,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import org.testng.SkipException;
-import pages.EmergencyContactPage;
+import pages.ercPage;
 import pages.HomePage;
 import pages.OtpPage;
 import pages.PasscodeIntroPage;
@@ -22,7 +22,7 @@ public class OnboardingTest extends BaseTest {
     private OtpPage otpPage;
     private HomePage homePage;
     private WelcomePage welcomePage;
-    private EmergencyContactPage emergencyContactPage;
+    private ercPage emergencyContactPage;
     private PasscodeIntroPage passcodeIntroPage;
     private SetPasscodePage setPasscodePage;
     private UnsupportedUserPage unsupportedUserPage;
@@ -33,7 +33,7 @@ public class OnboardingTest extends BaseTest {
         otpPage = new OtpPage(driver);
         homePage = new HomePage(driver);
         welcomePage = new WelcomePage(driver);
-        emergencyContactPage = new EmergencyContactPage(driver);
+        emergencyContactPage = new ercPage(driver);
         passcodeIntroPage = new PasscodeIntroPage(driver);
         setPasscodePage = new SetPasscodePage(driver);
         unsupportedUserPage = new UnsupportedUserPage(driver);
@@ -299,7 +299,7 @@ public class OnboardingTest extends BaseTest {
         welcomePage.tapGetStarted();
 
         emergencyContactPage.enterName("John Doe");
-        emergencyContactPage.enterMobile("9123456789");
+        emergencyContactPage.enterMobile(ConfigReader.get("emergency.contact.phone"));
         Assert.assertTrue(emergencyContactPage.isContinueEnabled(), "Continue should enable for valid emergency contact");
         emergencyContactPage.tapContinue();
 

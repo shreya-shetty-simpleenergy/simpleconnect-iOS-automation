@@ -3,12 +3,14 @@ package tests;
 import base.LoggedInBaseTest;
 import io.opentelemetry.exporter.logging.SystemOutLogRecordExporter;
 import org.checkerframework.checker.index.qual.PolyUpperBound;
+import org.simpleenergy.model.EmailNotificationRequest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.ChargingHistoryPage;
 
 import java.awt.*;
+import java.util.List;
 
 public class ChargingHistoryTest extends LoggedInBaseTest {
     ChargingHistoryPage chargingHistory;
@@ -17,6 +19,7 @@ public class ChargingHistoryTest extends LoggedInBaseTest {
     @BeforeMethod
     public void setUpChargingHistoryPage() {
       chargingHistory = new ChargingHistoryPage(driver);
+
     }
 
     @Test(priority = 1)

@@ -4,6 +4,7 @@ import base.LoggedInBaseTest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.HomePage;
 import pages.PingMyScooter;
 
 public class PingTest extends LoggedInBaseTest {

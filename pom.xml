@@ -17,6 +17,15 @@
         <extent.version>5.1.2</extent.version>
     </properties>
 
+    <repositories>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/varun-gowda-07/automation-sdk-java</url>
+        </repository>
+    </repositories>
+
+
+
     <dependencies>
         <dependency>
             <groupId>io.appium</groupId>
@@ -50,6 +59,12 @@
             <artifactId>slf4j-simple</artifactId>
             <version>2.0.16</version>
         </dependency>
+
+            <dependency>
+                <groupId>com.simpleenergy</groupId>
+                <artifactId>automation-sdk-java</artifactId>
+                <version>1.0.4</version>
+            </dependency>
 
     </dependencies>
 

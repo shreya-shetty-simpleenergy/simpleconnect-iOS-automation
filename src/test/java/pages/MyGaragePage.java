@@ -1,6 +1,7 @@
 package pages;
 
 import io.appium.java_client.AppiumBy;
+import utils.ConfigReader;
 import io.appium.java_client.ios.IOSDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -570,7 +571,7 @@ public class MyGaragePage {
         field.click();
         field.clear();
         field.click();
-        field.sendKeys("+9189518476");
+        field.sendKeys(ConfigReader.get("invalid.less.phone"));
     }
     public void mobileNumberFieldStartingWith2() {
         WebElement field = (WebElement) wait.until(
@@ -580,7 +581,7 @@ public class MyGaragePage {
         field.click();
         field.clear();
         field.click();
-        field.sendKeys("+912134567890");
+        field.sendKeys(ConfigReader.get("invalid.starts.with.two.phone"));
     }
     public void isInvalidNumberToastMessageDisplayed(){
         String toastText = wait.until(ExpectedConditions.visibilityOfElementLocated(invalidNumberToastMessage)).getText();
