@@ -122,15 +122,6 @@ public class ChargingHistoryPage {
     By limitOption = AppiumBy.accessibilityId("Limit");
 
 
-
-
-
-
-
-
-
-
-
     public void tapSocValue() {
         driver.findElement(socValue).click();
     }

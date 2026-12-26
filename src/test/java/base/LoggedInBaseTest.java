@@ -2,16 +2,28 @@ package base;
 
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
+import org.simpleenergy.AutomationClient;
+import org.simpleenergy.config.AutomationConfig;
+import org.simpleenergy.model.EmailNotificationRequest;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import utils.ConfigReader;
 
 import java.net.URL;
 import java.time.Duration;
+import java.util.List;
 
 public class LoggedInBaseTest {
 
     protected IOSDriver driver;
+
+//    private final AutomationConfig config =
+//            AutomationConfig.builder()
+//                    .baseUrl("https://unmoving-uncaring-playlist.ngrok-free.dev")
+//                    .apiKey("tp_live_x1VXp6Ce+OIlSzd56Gh10Czn9mPYWW7nNmBJkcAIrBU=")
+//                    .batchSize(50)
+//                    .build();
+//    private final AutomationClient automationClient = new AutomationClient(config);
 
     @BeforeClass
     public void setUp() throws Exception {
@@ -41,5 +53,19 @@ public class LoggedInBaseTest {
         if (driver != null) {
             driver.quit();
         }
+
+//        automationClient.sendEmail(
+//                EmailNotificationRequest.builder()
+//                        .recipients(List.of("shreya.shetty@simpleenergy.in"))
+//                        .projectName("simpleconnectios")
+//                        .platform("iOS")
+//                        .environment("stage")
+//                        .duration("00:00")
+//                        .totalTests(1)
+//                        .passedTests(1)
+//                        .failedTests(0)
+//                        .skippedTests(0)
+//                        .build());
+//        System.out.println("Executed after suite ");
     }
 }

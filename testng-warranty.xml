@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Warranty" parallel="none">
+    <listeners>
+        <listener class-name="utils.TestListener"/>
+        <listener class-name="utils.ExtentTestListener"/>
+    </listeners>
+    <test name="Warranty Tests">
+        <classes>
+            <class name="tests.WarrantyTest"/>
+        </classes>
+    </test>
+</suite>
